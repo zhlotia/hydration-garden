@@ -567,14 +567,17 @@
                 </g>
               </g>
 
-              <!-- ===================== HYDRANGEA ===================== -->
-              <g class="plant" data-plant="hydrangea">
-                <path d="M150 250 C 147 212 152 178 150 150" fill="none" stroke="var(--leaf-deep)" stroke-width="9" stroke-linecap="round"/>
-                <path d="M150 250 C 147 212 152 178 150 150" fill="none" stroke="var(--leaf)" stroke-width="5.5" stroke-linecap="round"/>
-                <g class="pgrow p-l1 oL"><path d="M150 214 C 116 204 95 212 88 232 C 112 244 141 236 150 214 Z" fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="2.5" stroke-linejoin="round"/><path d="M150 214 C 126 218 106 224 94 230" fill="none" stroke="var(--leaf-deep)" stroke-width="1.5" opacity=".6"/></g>
-                <g class="pgrow p-l1 oR"><path d="M150 214 C 184 204 205 212 212 232 C 188 244 159 236 150 214 Z" fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="2.5" stroke-linejoin="round"/><path d="M150 214 C 174 218 194 224 206 230" fill="none" stroke="var(--leaf-deep)" stroke-width="1.5" opacity=".6"/></g>
-                <g class="pgrow p-l2 oL"><path d="M150 184 C 120 176 100 182 93 199 C 115 209 141 202 150 184 Z" fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="2.5" stroke-linejoin="round"/></g>
-                <g class="pgrow p-l2 oR"><path d="M150 184 C 180 176 200 182 207 199 C 185 209 159 202 150 184 Z" fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="2.5" stroke-linejoin="round"/></g>
+              <!-- ===================== LITTLE TREE ===================== -->
+              <g class="plant" data-plant="tree">
+                <!-- trunk -->
+                <path d="M150 250 C 145 222 150 198 149 174 C 148 166 149 161 150 157" fill="none" stroke="#6E4A2E" stroke-width="12" stroke-linecap="round"/>
+                <path d="M150 250 C 145 222 150 198 149 174 C 148 166 149 161 150 157" fill="none" stroke="#9A6A44" stroke-width="7.5" stroke-linecap="round"/>
+                <!-- little branches -->
+                <path d="M149 192 C 138 186 130 186 123 190" fill="none" stroke="#8A5C3A" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M150 202 C 162 196 170 196 178 200" fill="none" stroke="#8A5C3A" stroke-width="4.5" stroke-linecap="round"/>
+                <!-- lower foliage puffs (interim growth) -->
+                <g class="pgrow p-l2 oR"><circle cx="178" cy="198" r="14" fill="#6FA85B" stroke="#4C7A45" stroke-width="1.5"/></g>
+                <g class="pgrow p-l2 oL"><circle cx="123" cy="188" r="14" fill="#6FA85B" stroke="#4C7A45" stroke-width="1.5"/></g>
                 <!-- sprout head with hydration face (stages 1-6) -->
                 <g class="pgrow p-bud oB">
                   <path d="M150 91 C 145 83 147 77 153 73 C 155 80 155 88 150 91 Z" fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="1.8" stroke-linejoin="round"/>
@@ -587,25 +590,23 @@
                   <path class="mouthMid"  d="M145 122 Q150 125.5 155 122" fill="none" stroke="#33421F" stroke-width="1.8" stroke-linecap="round"/>
                   <path class="mouthHigh" d="M144 121 Q150 127 156 121"   fill="none" stroke="#33421F" stroke-width="1.9" stroke-linecap="round"/>
                 </g>
-                <!-- flower cluster (stages 7-8) -->
+                <!-- leafy canopy (stages 7-8) -->
                 <g class="pgrow p-bloom oC">
-                  <g fill="#B4A4E2" stroke="#9788C9" stroke-width="1">
-                    <circle cx="150" cy="112" r="19"/><circle cx="132" cy="118" r="14"/><circle cx="168" cy="118" r="14"/>
-                    <circle cx="140" cy="100" r="12"/><circle cx="160" cy="100" r="12"/><circle cx="150" cy="128" r="13"/>
+                  <g fill="#6FA85B" stroke="#4C7A45" stroke-width="1.5">
+                    <circle cx="150" cy="118" r="27"/><circle cx="125" cy="128" r="18"/><circle cx="175" cy="128" r="18"/>
+                    <circle cx="136" cy="102" r="16"/><circle cx="164" cy="102" r="16"/><circle cx="150" cy="140" r="16"/>
                   </g>
-                  <g fill="#CFC1F0"><circle cx="150" cy="102" r="4.2"/><circle cx="136" cy="110" r="4"/><circle cx="164" cy="110" r="4"/><circle cx="150" cy="122" r="4"/><circle cx="128" cy="120" r="3.6"/><circle cx="172" cy="120" r="3.6"/><circle cx="142" cy="94" r="3.4"/><circle cx="158" cy="94" r="3.4"/></g>
-                  <g fill="#E8B6D8"><circle cx="145" cy="116" r="3.4"/><circle cx="157" cy="106" r="3.4"/><circle cx="140" cy="124" r="3"/></g>
-                  <g fill="#F4E39A"><circle cx="150" cy="102" r="1.3"/><circle cx="136" cy="110" r="1.3"/><circle cx="164" cy="110" r="1.3"/><circle cx="150" cy="122" r="1.3"/><circle cx="145" cy="116" r="1.2"/><circle cx="157" cy="106" r="1.2"/></g>
+                  <g fill="#83BC6C" opacity=".65"><circle cx="140" cy="108" r="8"/><circle cx="162" cy="112" r="7"/><circle cx="130" cy="126" r="6"/><circle cx="168" cy="124" r="5"/></g>
                   <!-- happy face -->
-                  <ellipse cx="135" cy="120" rx="3.8" ry="2.4" fill="#EE8FB6" opacity=".6"/>
-                  <ellipse cx="165" cy="120" rx="3.8" ry="2.4" fill="#EE8FB6" opacity=".6"/>
-                  <g class="eyes"><ellipse cx="143" cy="112" rx="2.4" ry="3.3" fill="#42355A"/><ellipse cx="157" cy="112" rx="2.4" ry="3.3" fill="#42355A"/><circle cx="144" cy="110.6" r=".8" fill="#fff" opacity=".9"/><circle cx="158" cy="110.6" r=".8" fill="#fff" opacity=".9"/></g>
-                  <path d="M144 119 Q150 124 156 119" fill="none" stroke="#42355A" stroke-width="2" stroke-linecap="round"/>
+                  <ellipse cx="135" cy="126" rx="3.8" ry="2.4" fill="#EE9DAE" opacity=".55"/>
+                  <ellipse cx="165" cy="126" rx="3.8" ry="2.4" fill="#EE9DAE" opacity=".55"/>
+                  <g class="eyes"><ellipse cx="143" cy="120" rx="2.4" ry="3.3" fill="#2F4A2A"/><ellipse cx="157" cy="120" rx="2.4" ry="3.3" fill="#2F4A2A"/><circle cx="144" cy="118.6" r=".8" fill="#fff" opacity=".9"/><circle cx="158" cy="118.6" r=".8" fill="#fff" opacity=".9"/></g>
+                  <path d="M144 127 Q150 132 156 127" fill="none" stroke="#2F4A2A" stroke-width="2" stroke-linecap="round"/>
                 </g>
               </g>
 
               <!-- ===================== SUCCULENT ===================== -->
-              <g class="plant" data-plant="succulent">
+              <g class="plant" data-plant="succulent" transform="translate(150 246) scale(1.5) translate(-150 -246)">
                 <!-- outer ring (stage 6) -->
                 <g class="pgrow p-l3 oB">
                   <g fill="#8FB98A" stroke="#5F8A5C" stroke-width="2" stroke-linejoin="round">
@@ -717,7 +718,7 @@
       <p class="picker-label">Your plant</p>
       <div class="picker" role="group" aria-label="Choose your plant">
         <button class="pick" data-pick="sunflower"><span aria-hidden="true">🌻</span><span class="pick-name">Sunflower</span></button>
-        <button class="pick" data-pick="hydrangea"><span aria-hidden="true">💠</span><span class="pick-name">Hydrangea</span></button>
+        <button class="pick" data-pick="tree"><span aria-hidden="true">🌳</span><span class="pick-name">Little tree</span></button>
         <button class="pick" data-pick="succulent"><span aria-hidden="true">🪴</span><span class="pick-name">Succulent</span></button>
         <button class="pick" data-pick="monstera"><span aria-hidden="true">🌿</span><span class="pick-name">Monstera</span></button>
       </div>
@@ -1156,7 +1157,14 @@
   var currentPlant = "sunflower";
   try { var savedPlant = localStorage.getItem(PLANT_KEY); if (savedPlant) currentPlant = savedPlant; } catch (e) {}
 
+  function isPlant(name) {
+    for (var v = 0; v < plantEls.length; v++)
+      if (plantEls[v].getAttribute("data-plant") === name) return true;
+    return false;
+  }
+
   function applyPlant(name) {
+    if (!isPlant(name)) name = "sunflower";   // e.g. an old saved choice that no longer exists
     currentPlant = name;
     for (var i = 0; i < plantEls.length; i++)
       plantEls[i].classList.toggle("show", plantEls[i].getAttribute("data-plant") === name);
