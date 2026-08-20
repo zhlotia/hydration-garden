@@ -121,6 +121,26 @@
   .glass:hover:not(:disabled) { background: rgba(74,163,190,.12); transform: translateY(-2px); }
   .glass:hover:not(:disabled) svg { transform: rotate(-5deg); }
   .glass:disabled { cursor: default; }
+  .glass.lifted { visibility: hidden; }
+  .glass.queued { animation: queued 1s ease-in-out infinite; }
+  @keyframes queued { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+  /* the glass that flies up, pours, and floats back */
+  .glass-fly {
+    position: fixed; z-index: 60; margin: 0; padding: 3px 3px 0;
+    pointer-events: none; will-change: transform;
+    filter: drop-shadow(0 8px 10px rgba(53,67,60,.22));
+  }
+  .glass-fly svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .glass-fly .water { transform-box: fill-box; transform-origin: center bottom; }
+
+  /* the poured stream of water */
+  .stream {
+    position: fixed; z-index: 55; width: 6px; border-radius: 4px;
+    background: linear-gradient(180deg, var(--water) 0%, var(--water-deep) 100%);
+    box-shadow: 0 0 7px rgba(111,192,216,.55);
+    transform-origin: top center; pointer-events: none;
+  }
 
   .glass .water { transform-box: fill-box; transform-origin: center bottom;
     transform: scaleY(1); transition: transform .5s ease; }
@@ -525,8 +545,7 @@
     els.scene.classList.toggle("bloom-8", n >= GOAL);
   }
 
-  function render() {
-    var n = count();
+  function renderGlasses() {
     for (var i = 0; i < GOAL; i++) {
       var g = glassEls[i];
       g.classList.toggle("is-empty", poured[i]);
@@ -535,45 +554,154 @@
         ? ("Glass " + (i + 1) + " — already poured in")
         : ("Glass " + (i + 1) + " of 8 — tap to pour into your plant"));
     }
-    renderPlant();
+  }
 
+  function renderReadout() {
+    var n = count(), done = n >= GOAL;
     els.n.textContent = n;
-    var done = n >= GOAL;
     els.note.textContent = NOTES[n];
     els.note.classList.toggle("cheer", done);
     els.hint.innerHTML = done
       ? "All poured! 🌻<br/>See you tomorrow."
-      : "Drank a glass?<br/>Tap it to pour it in.";
-    els.undo.disabled = n === 0;
-    els.reset.disabled = n === 0;
+      : "Drank a glass? Tap it to pour it in.";
+    els.undo.disabled = (n === 0) || busy;
+    els.reset.disabled = (n === 0) || busy;
     els.live.textContent = done
       ? "All 8 glasses poured. Your sunflower is in full bloom."
       : (n + " of 8 glasses poured.");
   }
 
+  function render() { renderGlasses(); renderReadout(); renderPlant(); }
+
   function waterPlant() {
     els.scene.classList.remove("watering");
-    // force reflow so the animation can restart on rapid pours
+    // force reflow so the splash can restart on each pour
     void els.scene.offsetWidth;
     els.scene.classList.add("watering");
   }
 
+  function prefersReduce() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  var busy = false;
+  var flyId = 0;
+  var pending = [];
+
   function pour(i) {
-    if (poured[i]) return;
+    if (poured[i] || pending.indexOf(i) !== -1) return;
+    if (busy) {                       // a glass is already in flight — queue this tap
+      pending.push(i);
+      glassEls[i].classList.add("queued");
+      return;
+    }
+    beginPour(i);
+  }
+
+  function beginPour(i) {
     poured[i] = true;
     order.push(i);
-    var g = glassEls[i];
-    g.classList.add("pouring", "is-empty");
-    setTimeout(function () { g.classList.remove("pouring"); }, 850);
-    // let the tip begin, then the plant "drinks" and grows
-    setTimeout(waterPlant, 240);
-    setTimeout(renderPlant, 240);
     save();
-    render();
+    if (typeof Element.prototype.animate !== "function" || prefersReduce()) {
+      // no fancy flight: drain in place, splash, grow
+      renderGlasses(); waterPlant(); renderPlant(); renderReadout();
+      dequeueNext();
+      return;
+    }
+    flyAndPour(i);
+  }
+
+  function dequeueNext() {
+    if (busy || !pending.length) return;
+    var n = pending.shift();
+    glassEls[n].classList.remove("queued");
+    beginPour(n);
+  }
+
+  function flyAndPour(i) {
+    busy = true;
+    var orig = glassEls[i];
+    orig.classList.add("lifted");     // hide the shelf glass while its clone flies
+    orig.classList.add("is-empty");   // it will reappear empty
+    orig.disabled = true;
+    renderReadout();                  // lock undo/reset during the flight
+
+    var r  = orig.getBoundingClientRect();
+    var sc = els.scene.getBoundingClientRect();
+
+    var clone = document.createElement("div");
+    clone.className = "glass-fly";
+    clone.innerHTML = GLASS_SVG.replace(/__CID__/g, "fly" + (++flyId));
+    clone.style.left = r.left + "px";
+    clone.style.top = r.top + "px";
+    clone.style.width = r.width + "px";
+    clone.style.height = r.height + "px";
+    document.body.appendChild(clone);
+
+    var DUR = 1500;
+    var pourX = sc.left + sc.width * 0.5 - r.width / 2;   // centred over the pot
+    var pourY = sc.top + sc.height * 0.04;                // hovering up in the sunbeam
+    var dx = pourX - r.left, dy = pourY - r.top;
+
+    var journey = clone.animate([
+      { transform: "translate(0px,0px) rotate(0deg) scale(1,1)", easing: "cubic-bezier(.3,0,.25,1)" },
+      { offset: .12, transform: "translate(" + (dx * 0.42) + "px," + (dy - 42) + "px) rotate(-13deg) scale(.88,1.16)", easing: "cubic-bezier(.3,0,.4,1)" },
+      { offset: .30, transform: "translate(" + dx + "px," + dy + "px) rotate(7deg) scale(1.1,.9)",   easing: "cubic-bezier(.34,1.56,.64,1)" },
+      { offset: .40, transform: "translate(" + dx + "px," + dy + "px) rotate(-3deg) scale(1,1)",     easing: "ease-in" },
+      { offset: .55, transform: "translate(" + dx + "px," + dy + "px) rotate(118deg) scale(1,1)",    easing: "ease-out" },
+      { offset: .74, transform: "translate(" + dx + "px," + dy + "px) rotate(118deg) scale(1,1)",    easing: "ease-in-out" },
+      { offset: .84, transform: "translate(" + dx + "px," + dy + "px) rotate(0deg) scale(1.06,.94)", easing: "cubic-bezier(.3,0,.3,1)" },
+      { offset: .92, transform: "translate(" + (dx * 0.5) + "px," + (dy - 26) + "px) rotate(-7deg) scale(.93,1.09)", easing: "cubic-bezier(.3,0,.3,1)" },
+      { offset: 1,   transform: "translate(0px,0px) rotate(0deg) scale(1,1)" }
+    ], { duration: DUR, fill: "forwards" });
+
+    // water drains out of the clone as it tips
+    var waters = clone.querySelectorAll(".water");
+    for (var k = 0; k < waters.length; k++) {
+      waters[k].animate([
+        { transform: "scaleY(1)" },
+        { offset: .50, transform: "scaleY(1)" },
+        { offset: .72, transform: "scaleY(0)" },
+        { offset: 1,   transform: "scaleY(0)" }
+      ], { duration: DUR, fill: "forwards", easing: "ease-in" });
+    }
+
+    // the stream falls, then the plant drinks and grows
+    var streamTimer = setTimeout(function () { makeStream(sc, pourX, r.width); }, DUR * 0.5);
+    var landTimer = setTimeout(function () {
+      waterPlant(); renderPlant(); renderReadout();
+    }, DUR * 0.66);
+
+    function cleanup() {
+      clearTimeout(streamTimer); clearTimeout(landTimer);
+      clone.remove();
+      orig.classList.remove("lifted");
+      busy = false;
+      renderGlasses(); renderReadout();
+      dequeueNext();                  // fly the next queued glass, if any
+    }
+    journey.finished.then(cleanup).catch(cleanup);
+  }
+
+  function makeStream(sc, pourX, gw) {
+    var s = document.createElement("div");
+    s.className = "stream";
+    var topY = sc.top + sc.height * 0.13;
+    var soilY = sc.top + sc.height * 0.66;
+    s.style.left = (pourX + gw * 0.5 - 3) + "px";
+    s.style.top = topY + "px";
+    s.style.height = Math.max(20, soilY - topY) + "px";
+    document.body.appendChild(s);
+    var a = s.animate([
+      { transform: "scaleY(0)", opacity: .95 },
+      { offset: .5, transform: "scaleY(1)", opacity: .95 },
+      { offset: 1,  transform: "scaleY(1)", opacity: 0 }
+    ], { duration: 540, easing: "ease-in", fill: "forwards" });
+    a.finished.then(function () { s.remove(); }).catch(function () { s.remove(); });
   }
 
   function undo() {
-    if (!order.length) return;
+    if (busy || !order.length) return;
     var i = order.pop();
     poured[i] = false;
     glassEls[i].classList.remove("is-empty");
@@ -582,7 +710,9 @@
   }
 
   function reset() {
-    for (var i = 0; i < GOAL; i++) { poured[i] = false; glassEls[i].classList.remove("is-empty", "pouring"); }
+    if (busy) return;
+    pending = [];
+    for (var i = 0; i < GOAL; i++) { poured[i] = false; glassEls[i].classList.remove("is-empty", "lifted", "queued"); }
     order = [];
     save();
     render();
