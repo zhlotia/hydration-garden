@@ -217,13 +217,30 @@
   .eyes { transform-box: fill-box; transform-origin: center; animation: blink 6s ease-in-out infinite; }
   @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(.12); } }
 
-  /* the sprout's face reflects how hydrated it is */
-  .eyesSleepy, .mouthLow, .mouthMid, .mouthHigh { display: none; }
-  .mood-low  .eyesAwake  { display: none; }
-  .mood-low  .eyesSleepy { display: inline; }
-  .mood-low  .mouthLow   { display: inline; }
-  .mood-mid  .mouthMid   { display: inline; }
-  .mood-high .mouthHigh  { display: inline; }
+  /* a plant's face reflects how hydrated it is */
+  .eyesSleepy, .mouthLow, .mouthMid, .mouthHigh, .mouthHappy { display: none; }
+  .mood-low   .eyesAwake  { display: none; }
+  .mood-low   .eyesSleepy { display: inline; }
+  .mood-low   .mouthLow   { display: inline; }
+  .mood-mid   .mouthMid   { display: inline; }
+  .mood-high  .mouthHigh  { display: inline; }
+  .mood-happy .mouthHappy { display: inline; }
+
+  /* ---- plant variants: only the chosen one shows; all share the growth vars ---- */
+  .plant { display: none; }
+  .plant.show { display: inline; }
+  .plant > * { transition: transform .9s cubic-bezier(.22,1,.36,1), opacity .7s ease; }
+  .pgrow { transform-box: fill-box; transition: transform .8s cubic-bezier(.34,1.56,.64,1), opacity .6s ease; }
+  .p-l1    { opacity: var(--leaf1); transform: scale(var(--leaf1)); }
+  .p-l2    { opacity: var(--leaf2); transform: scale(var(--leaf2)); }
+  .p-l3    { opacity: var(--leaf3); transform: scale(var(--leaf3)); }
+  .p-bud   { opacity: var(--bud);   transform: scale(var(--bud)); }
+  .p-body  { opacity: var(--body); }
+  .p-bloom { opacity: var(--bloom); transform: scale(var(--bloom)); }
+  .oL { transform-origin: right center !important; }
+  .oR { transform-origin: left center  !important; }
+  .oB { transform-origin: center bottom !important; }
+  .oC { transform-origin: center center !important; }
 
   /* sparkle burst when a glass finishes pouring */
   #sparkles { opacity: 0; }
@@ -283,6 +300,24 @@
   .minor button:hover:not(:disabled) { background: rgba(53,67,60,.06); color: var(--ink); border-color: rgba(53,67,60,.28); }
   .minor button:disabled { opacity: .4; cursor: default; }
 
+  /* plant picker */
+  .picker-label {
+    font-family: "Shantell Sans", cursive; font-weight: 700;
+    font-size: .84rem; color: var(--ink-soft); margin: 4px 0 6px; text-align: center;
+  }
+  .picker { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .pick {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    cursor: pointer; border: 1.5px solid rgba(53,67,60,.14);
+    background: rgba(255,255,255,.5); border-radius: 13px; padding: 7px 9px; min-width: 60px;
+    transition: border-color .2s ease, background .2s ease, transform .12s ease;
+  }
+  .pick > span[aria-hidden] { font-size: 1.3rem; line-height: 1; }
+  .pick .pick-name { font-family: "Nunito", sans-serif; font-size: .64rem; font-weight: 700; color: var(--ink-soft); letter-spacing: .01em; }
+  .pick:hover { transform: translateY(-1px); border-color: rgba(74,163,190,.4); }
+  .pick.active { border-color: var(--water-deep); background: rgba(111,192,216,.15); }
+  .pick.active .pick-name { color: var(--water-deep); }
+
   .footnote { margin-top: 22px; font-size: .78rem; color: var(--ink-soft); line-height: 1.5; text-align: center; }
   .footnote .pill { color: var(--water-deep); font-weight: 700; }
 
@@ -323,6 +358,8 @@
     .note   { justify-content: flex-start; }
     .minor  { justify-content: flex-start; }
     .minor button { flex: 0 1 148px; }
+    .picker { justify-content: flex-start; }
+    .picker-label { text-align: left; }
     .footnote { margin-top: 24px; max-width: 34ch; }
     .stage { max-width: 340px; margin-top: 4px; }
   }
@@ -445,7 +482,7 @@
             <ellipse cx="150" cy="336" rx="92" ry="12" fill="#000" opacity="0.06"/>
 
             <g id="stemGroup">
-              <g id="plant">
+              <g id="plant" class="plant" data-plant="sunflower">
                 <path id="stem" d="M150 250 C 146 210 154 176 150 150 C 147 128 151 112 150 96"
                       fill="none" stroke="var(--leaf-deep)" stroke-width="9" stroke-linecap="round"/>
                 <path d="M150 250 C 146 210 154 176 150 150 C 147 128 151 112 150 96"
@@ -529,6 +566,118 @@
                   </g>
                 </g>
               </g>
+
+              <!-- ===================== HYDRANGEA ===================== -->
+              <g class="plant" data-plant="hydrangea">
+                <path d="M150 250 C 147 212 152 178 150 150" fill="none" stroke="var(--leaf-deep)" stroke-width="9" stroke-linecap="round"/>
+                <path d="M150 250 C 147 212 152 178 150 150" fill="none" stroke="var(--leaf)" stroke-width="5.5" stroke-linecap="round"/>
+                <g class="pgrow p-l1 oL"><path d="M150 214 C 116 204 95 212 88 232 C 112 244 141 236 150 214 Z" fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="2.5" stroke-linejoin="round"/><path d="M150 214 C 126 218 106 224 94 230" fill="none" stroke="var(--leaf-deep)" stroke-width="1.5" opacity=".6"/></g>
+                <g class="pgrow p-l1 oR"><path d="M150 214 C 184 204 205 212 212 232 C 188 244 159 236 150 214 Z" fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="2.5" stroke-linejoin="round"/><path d="M150 214 C 174 218 194 224 206 230" fill="none" stroke="var(--leaf-deep)" stroke-width="1.5" opacity=".6"/></g>
+                <g class="pgrow p-l2 oL"><path d="M150 184 C 120 176 100 182 93 199 C 115 209 141 202 150 184 Z" fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="2.5" stroke-linejoin="round"/></g>
+                <g class="pgrow p-l2 oR"><path d="M150 184 C 180 176 200 182 207 199 C 185 209 159 202 150 184 Z" fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="2.5" stroke-linejoin="round"/></g>
+                <!-- sprout head with hydration face (stages 1-6) -->
+                <g class="pgrow p-bud oB">
+                  <path d="M150 91 C 145 83 147 77 153 73 C 155 80 155 88 150 91 Z" fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M150 90 C 130 90 124 105 125 117 C 126 131 137 139 150 139 C 163 139 174 131 175 117 C 176 105 170 90 150 90 Z" fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="2.5" stroke-linejoin="round"/>
+                  <ellipse class="budBlush" cx="135" cy="120" rx="4" ry="2.5" fill="#F49CA6" opacity=".55"/>
+                  <ellipse class="budBlush" cx="165" cy="120" rx="4" ry="2.5" fill="#F49CA6" opacity=".55"/>
+                  <g class="eyesAwake"><circle cx="142" cy="112" r="2.5" fill="#33421F"/><circle cx="158" cy="112" r="2.5" fill="#33421F"/><circle cx="143" cy="111" r=".85" fill="#fff" opacity=".9"/><circle cx="159" cy="111" r=".85" fill="#fff" opacity=".9"/></g>
+                  <g class="eyesSleepy"><path d="M139 113 Q142 116 145 113" fill="none" stroke="#33421F" stroke-width="1.8" stroke-linecap="round"/><path d="M155 113 Q158 116 161 113" fill="none" stroke="#33421F" stroke-width="1.8" stroke-linecap="round"/></g>
+                  <path class="mouthLow"  d="M145 124 Q150 121 155 124"   fill="none" stroke="#33421F" stroke-width="1.8" stroke-linecap="round"/>
+                  <path class="mouthMid"  d="M145 122 Q150 125.5 155 122" fill="none" stroke="#33421F" stroke-width="1.8" stroke-linecap="round"/>
+                  <path class="mouthHigh" d="M144 121 Q150 127 156 121"   fill="none" stroke="#33421F" stroke-width="1.9" stroke-linecap="round"/>
+                </g>
+                <!-- flower cluster (stages 7-8) -->
+                <g class="pgrow p-bloom oC">
+                  <g fill="#B4A4E2" stroke="#9788C9" stroke-width="1">
+                    <circle cx="150" cy="112" r="19"/><circle cx="132" cy="118" r="14"/><circle cx="168" cy="118" r="14"/>
+                    <circle cx="140" cy="100" r="12"/><circle cx="160" cy="100" r="12"/><circle cx="150" cy="128" r="13"/>
+                  </g>
+                  <g fill="#CFC1F0"><circle cx="150" cy="102" r="4.2"/><circle cx="136" cy="110" r="4"/><circle cx="164" cy="110" r="4"/><circle cx="150" cy="122" r="4"/><circle cx="128" cy="120" r="3.6"/><circle cx="172" cy="120" r="3.6"/><circle cx="142" cy="94" r="3.4"/><circle cx="158" cy="94" r="3.4"/></g>
+                  <g fill="#E8B6D8"><circle cx="145" cy="116" r="3.4"/><circle cx="157" cy="106" r="3.4"/><circle cx="140" cy="124" r="3"/></g>
+                  <g fill="#F4E39A"><circle cx="150" cy="102" r="1.3"/><circle cx="136" cy="110" r="1.3"/><circle cx="164" cy="110" r="1.3"/><circle cx="150" cy="122" r="1.3"/><circle cx="145" cy="116" r="1.2"/><circle cx="157" cy="106" r="1.2"/></g>
+                  <!-- happy face -->
+                  <ellipse cx="135" cy="120" rx="3.8" ry="2.4" fill="#EE8FB6" opacity=".6"/>
+                  <ellipse cx="165" cy="120" rx="3.8" ry="2.4" fill="#EE8FB6" opacity=".6"/>
+                  <g class="eyes"><ellipse cx="143" cy="112" rx="2.4" ry="3.3" fill="#42355A"/><ellipse cx="157" cy="112" rx="2.4" ry="3.3" fill="#42355A"/><circle cx="144" cy="110.6" r=".8" fill="#fff" opacity=".9"/><circle cx="158" cy="110.6" r=".8" fill="#fff" opacity=".9"/></g>
+                  <path d="M144 119 Q150 124 156 119" fill="none" stroke="#42355A" stroke-width="2" stroke-linecap="round"/>
+                </g>
+              </g>
+
+              <!-- ===================== SUCCULENT ===================== -->
+              <g class="plant" data-plant="succulent">
+                <!-- outer ring (stage 6) -->
+                <g class="pgrow p-l3 oB">
+                  <g fill="#8FB98A" stroke="#5F8A5C" stroke-width="2" stroke-linejoin="round">
+                    <path transform="rotate(-72 150 233)" d="M150 233 C 140 224 140 206 150 194 C 160 206 160 224 150 233 Z"/>
+                    <path transform="rotate(-43 150 233)" d="M150 233 C 140 224 140 206 150 194 C 160 206 160 224 150 233 Z"/>
+                    <path transform="rotate(-14 150 233)" d="M150 233 C 140 224 140 204 150 192 C 160 204 160 224 150 233 Z"/>
+                    <path transform="rotate(14 150 233)"  d="M150 233 C 140 224 140 204 150 192 C 160 204 160 224 150 233 Z"/>
+                    <path transform="rotate(43 150 233)"  d="M150 233 C 140 224 140 206 150 194 C 160 206 160 224 150 233 Z"/>
+                    <path transform="rotate(72 150 233)"  d="M150 233 C 140 224 140 206 150 194 C 160 206 160 224 150 233 Z"/>
+                  </g>
+                </g>
+                <!-- mid ring (stage 4) -->
+                <g class="pgrow p-l2 oB">
+                  <g fill="#9EC497" stroke="#5F8A5C" stroke-width="2" stroke-linejoin="round">
+                    <path transform="rotate(-52 150 233)" d="M150 233 C 142 226 142 212 150 203 C 158 212 158 226 150 233 Z"/>
+                    <path transform="rotate(-18 150 233)" d="M150 233 C 142 226 142 210 150 201 C 158 210 158 226 150 233 Z"/>
+                    <path transform="rotate(18 150 233)"  d="M150 233 C 142 226 142 210 150 201 C 158 210 158 226 150 233 Z"/>
+                    <path transform="rotate(52 150 233)"  d="M150 233 C 142 226 142 212 150 203 C 158 212 158 226 150 233 Z"/>
+                  </g>
+                </g>
+                <!-- inner ring (stage 2) -->
+                <g class="pgrow p-l1 oB">
+                  <g fill="#AECFA4" stroke="#5F8A5C" stroke-width="1.8" stroke-linejoin="round">
+                    <path transform="rotate(-28 150 233)" d="M150 233 C 144 227 144 217 150 210 C 156 217 156 227 150 233 Z"/>
+                    <path transform="rotate(0 150 233)"   d="M150 233 C 144 227 144 215 150 208 C 156 215 156 227 150 233 Z"/>
+                    <path transform="rotate(28 150 233)"  d="M150 233 C 144 227 144 217 150 210 C 156 217 156 227 150 233 Z"/>
+                  </g>
+                </g>
+                <!-- centre + hydration face (all stages) -->
+                <g class="p-body">
+                  <ellipse cx="150" cy="230" rx="13" ry="12" fill="#BFDAB4" stroke="#5F8A5C" stroke-width="1.8"/>
+                  <ellipse class="budBlush" cx="140" cy="231" rx="3.4" ry="2.2" fill="#EE9DAE" opacity=".6"/>
+                  <ellipse class="budBlush" cx="160" cy="231" rx="3.4" ry="2.2" fill="#EE9DAE" opacity=".6"/>
+                  <g class="eyesAwake"><circle cx="145" cy="227" r="2.2" fill="#3C5738"/><circle cx="155" cy="227" r="2.2" fill="#3C5738"/><circle cx="145.8" cy="226" r=".75" fill="#fff" opacity=".9"/><circle cx="155.8" cy="226" r=".75" fill="#fff" opacity=".9"/></g>
+                  <g class="eyesSleepy"><path d="M142 228 Q145 230.5 148 228" fill="none" stroke="#3C5738" stroke-width="1.6" stroke-linecap="round"/><path d="M152 228 Q155 230.5 158 228" fill="none" stroke="#3C5738" stroke-width="1.6" stroke-linecap="round"/></g>
+                  <path class="mouthLow"   d="M147 234 Q150 231.5 153 234" fill="none" stroke="#3C5738" stroke-width="1.6" stroke-linecap="round"/>
+                  <path class="mouthMid"   d="M147 232 Q150 234.5 153 232" fill="none" stroke="#3C5738" stroke-width="1.6" stroke-linecap="round"/>
+                  <path class="mouthHigh"  d="M146 232 Q150 235.5 154 232" fill="none" stroke="#3C5738" stroke-width="1.7" stroke-linecap="round"/>
+                  <path class="mouthHappy" d="M146 231 Q150 236 154 231"   fill="none" stroke="#3C5738" stroke-width="1.8" stroke-linecap="round"/>
+                </g>
+              </g>
+
+              <!-- ===================== MONSTERA ===================== -->
+              <g class="plant" data-plant="monstera">
+                <!-- leaf 1: left (stage 2) -->
+                <g class="pgrow p-l1 oB">
+                  <path d="M150 250 C 138 226 126 210 120 196" fill="none" stroke="var(--leaf-deep)" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M120 196 C 96 190 84 172 92 150 C 110 146 128 154 138 168 C 132 176 138 188 120 196 Z M104 168 l10 2 M100 180 l12 0" fill="#5E9A54" stroke="#3F7A3B" stroke-width="2.2" stroke-linejoin="round"/>
+                </g>
+                <!-- leaf 2: right (stage 4) -->
+                <g class="pgrow p-l2 oB">
+                  <path d="M150 250 C 162 226 174 210 180 196" fill="none" stroke="var(--leaf-deep)" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M180 196 C 204 190 216 172 208 150 C 190 146 172 154 162 168 C 168 176 162 188 180 196 Z M196 168 l-10 2 M200 180 l-12 0" fill="#5E9A54" stroke="#3F7A3B" stroke-width="2.2" stroke-linejoin="round"/>
+                </g>
+                <!-- leaf 3: centre, upright (stage 6) -->
+                <g class="pgrow p-l3 oB">
+                  <path d="M150 250 L150 176" fill="none" stroke="var(--leaf-deep)" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M150 178 C 124 172 116 146 126 122 C 140 120 150 132 150 144 C 150 132 160 120 174 122 C 184 146 176 172 150 178 Z M136 140 l8 4 M132 156 l12 2 M164 140 l-8 4 M168 156 l-12 2" fill="#68A85C" stroke="#3F7A3B" stroke-width="2.4" stroke-linejoin="round"/>
+                </g>
+                <!-- little face peeking at the base (all stages) -->
+                <g class="p-body">
+                  <ellipse cx="150" cy="214" rx="14" ry="12" fill="#7FB673" stroke="#3F7A3B" stroke-width="2"/>
+                  <ellipse class="budBlush" cx="140" cy="215" rx="3.4" ry="2.2" fill="#EE9DAE" opacity=".55"/>
+                  <ellipse class="budBlush" cx="160" cy="215" rx="3.4" ry="2.2" fill="#EE9DAE" opacity=".55"/>
+                  <g class="eyesAwake"><circle cx="145" cy="211" r="2.3" fill="#2E4A2A"/><circle cx="155" cy="211" r="2.3" fill="#2E4A2A"/><circle cx="145.8" cy="210" r=".78" fill="#fff" opacity=".9"/><circle cx="155.8" cy="210" r=".78" fill="#fff" opacity=".9"/></g>
+                  <g class="eyesSleepy"><path d="M142 212 Q145 214.5 148 212" fill="none" stroke="#2E4A2A" stroke-width="1.7" stroke-linecap="round"/><path d="M152 212 Q155 214.5 158 212" fill="none" stroke="#2E4A2A" stroke-width="1.7" stroke-linecap="round"/></g>
+                  <path class="mouthLow"   d="M147 218 Q150 215.5 153 218" fill="none" stroke="#2E4A2A" stroke-width="1.7" stroke-linecap="round"/>
+                  <path class="mouthMid"   d="M147 216 Q150 218.5 153 216" fill="none" stroke="#2E4A2A" stroke-width="1.7" stroke-linecap="round"/>
+                  <path class="mouthHigh"  d="M146 216 Q150 219.5 154 216" fill="none" stroke="#2E4A2A" stroke-width="1.8" stroke-linecap="round"/>
+                  <path class="mouthHappy" d="M146 215 Q150 220 154 215"   fill="none" stroke="#2E4A2A" stroke-width="1.9" stroke-linecap="round"/>
+                </g>
+              </g>
             </g>
 
             <g id="pot">
@@ -564,6 +713,14 @@
     <div class="info-unit">
       <p class="count"><b id="n">0</b> of 8 glasses poured</p>
       <p class="note" id="note" aria-live="polite">A thirsty little sprout. Pour in your first glass. 🌱</p>
+
+      <p class="picker-label">Your plant</p>
+      <div class="picker" role="group" aria-label="Choose your plant">
+        <button class="pick" data-pick="sunflower"><span aria-hidden="true">🌻</span><span class="pick-name">Sunflower</span></button>
+        <button class="pick" data-pick="hydrangea"><span aria-hidden="true">💠</span><span class="pick-name">Hydrangea</span></button>
+        <button class="pick" data-pick="succulent"><span aria-hidden="true">🪴</span><span class="pick-name">Succulent</span></button>
+        <button class="pick" data-pick="monstera"><span aria-hidden="true">🌿</span><span class="pick-name">Monstera</span></button>
+      </div>
 
       <div class="minor">
         <button id="undo" disabled>Undo</button>
@@ -711,13 +868,15 @@
     setVar("--leaf2", n >= 4 ? 1 : 0);
     setVar("--leaf3", n >= 6 ? 1 : 0);
     setVar("--bud",   (n >= 1 && n <= 6) ? 1 : 0);   // the sprout's little head
+    setVar("--body",  n >= 1 ? 1 : 0);               // bodies that persist (succulent/monstera)
     setVar("--bloom", n >= 7 ? 1 : 0);
     els.scene.classList.toggle("bloom-8", n >= GOAL);
-    // the sprout's mood: thirsty → content → excited, then it blooms
-    els.scene.classList.remove("mood-low", "mood-mid", "mood-high");
+    // mood: thirsty → content → excited → happily grown
+    els.scene.classList.remove("mood-low", "mood-mid", "mood-high", "mood-happy");
     if (n >= 1 && n <= 2) els.scene.classList.add("mood-low");
     else if (n >= 3 && n <= 4) els.scene.classList.add("mood-mid");
     else if (n >= 5 && n <= 6) els.scene.classList.add("mood-high");
+    else if (n >= 7) els.scene.classList.add("mood-happy");
   }
 
   function sparklePlant() {
@@ -989,6 +1148,26 @@
 
   updateSky();
   setInterval(updateSky, 60000);   // keep the sky in step with the clock
+
+  // ---- plant picker ----
+  var PLANT_KEY = "sip-and-sprout-plant";
+  var plantEls = Array.prototype.slice.call(document.querySelectorAll(".plant"));
+  var pickEls  = Array.prototype.slice.call(document.querySelectorAll(".pick"));
+  var currentPlant = "sunflower";
+  try { var savedPlant = localStorage.getItem(PLANT_KEY); if (savedPlant) currentPlant = savedPlant; } catch (e) {}
+
+  function applyPlant(name) {
+    currentPlant = name;
+    for (var i = 0; i < plantEls.length; i++)
+      plantEls[i].classList.toggle("show", plantEls[i].getAttribute("data-plant") === name);
+    for (var j = 0; j < pickEls.length; j++)
+      pickEls[j].classList.toggle("active", pickEls[j].getAttribute("data-pick") === name);
+    try { localStorage.setItem(PLANT_KEY, name); } catch (e) {}
+  }
+  for (var pk = 0; pk < pickEls.length; pk++) {
+    pickEls[pk].addEventListener("click", function () { applyPlant(this.getAttribute("data-pick")); });
+  }
+  applyPlant(currentPlant);
 
   els.today.textContent = prettyDate();
   load();
