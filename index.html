@@ -321,6 +321,20 @@
   .footnote { margin-top: 22px; font-size: .78rem; color: var(--ink-soft); line-height: 1.5; text-align: center; }
   .footnote .pill { color: var(--water-deep); font-weight: 700; }
 
+  /* daily plant fact */
+  .fact {
+    margin-top: 18px; text-align: left;
+    background: rgba(111,192,216,.09);
+    border: 1px solid rgba(74,163,190,.18);
+    border-radius: 14px; padding: 12px 15px;
+  }
+  .fact-label {
+    font-family: "Shantell Sans", cursive; font-weight: 700;
+    font-size: .82rem; color: var(--water-deep); margin-bottom: 3px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .fact-text { font-size: .84rem; color: var(--ink-soft); line-height: 1.45; }
+
   :focus-visible { outline: 3px solid var(--water-deep); outline-offset: 3px; border-radius: 8px; }
 
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -748,6 +762,11 @@
       <div class="minor">
         <button id="undo" disabled>Undo</button>
         <button id="reset" disabled>Start over</button>
+      </div>
+
+      <div class="fact">
+        <p class="fact-label"><span aria-hidden="true">🌱</span> Did you know?</p>
+        <p class="fact-text" id="factText">Plants are pretty amazing.</p>
       </div>
 
       <p class="footnote">
@@ -1199,6 +1218,38 @@
     pickEls[pk].addEventListener("click", function () { applyPlant(this.getAttribute("data-pick")); });
   }
   applyPlant(currentPlant);
+
+  // ---- a plant fact that changes each day ----
+  var FACTS = [
+    "Sunflowers track the sun across the sky as they grow — it's called heliotropism.",
+    "Cacti are just succulents that traded their leaves for spines.",
+    "A bonsai isn't a species — almost any tree can become one with patient pruning.",
+    "A monstera's leaf holes have a name: fenestrations, which appear as it matures.",
+    "Succulents store water in their plump leaves, so they forgive a missed watering.",
+    "Bamboo is the fastest-growing plant — some shoots gain a foot in a single day.",
+    "Ferns are older than the dinosaurs, going back over 350 million years.",
+    "A single sunflower head is actually made of hundreds of tiny flowers.",
+    "Moss has no roots — it drinks water straight through its leaves.",
+    "Trees can share nutrients and warnings through underground fungal networks.",
+    "Some orchids can live for more than 100 years.",
+    "A mature tree can absorb roughly 48 pounds of CO₂ in a year.",
+    "Aloe vera gel is about 99% water.",
+    "A Venus flytrap only snaps shut after its trigger hairs are touched twice.",
+    "Peace lilies droop when thirsty, then perk right back up after a drink.",
+    "Each ring inside a tree trunk marks one year of its life.",
+    "Some seeds can lie dormant for thousands of years and still sprout.",
+    "Snake plants keep releasing oxygen at night, unlike most houseplants.",
+    "Houseplants gently raise a room's humidity as they release water vapor.",
+    "Watering in the morning lets plants drink up before the midday heat.",
+    "Lavender's lovely scent doubles as a natural bug repellent.",
+    "A pothos cutting will happily grow roots in just a jar of water."
+  ];
+  (function () {
+    var d = new Date();
+    var epochDay = Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 86400000);
+    var factEl = document.getElementById("factText");
+    if (factEl) factEl.textContent = FACTS[((epochDay % FACTS.length) + FACTS.length) % FACTS.length];
+  })();
 
   els.today.textContent = prettyDate();
   load();
