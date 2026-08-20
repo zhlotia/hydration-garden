@@ -305,15 +305,15 @@
     font-family: "Shantell Sans", cursive; font-weight: 700;
     font-size: .84rem; color: var(--ink-soft); margin: 4px 0 6px; text-align: center;
   }
-  .picker { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .picker { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
   .pick {
-    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
     cursor: pointer; border: 1.5px solid rgba(53,67,60,.14);
-    background: rgba(255,255,255,.5); border-radius: 13px; padding: 7px 9px; min-width: 60px;
+    background: rgba(255,255,255,.5); border-radius: 15px; padding: 11px 10px; min-width: 72px;
     transition: border-color .2s ease, background .2s ease, transform .12s ease;
   }
-  .pick > span[aria-hidden] { font-size: 1.3rem; line-height: 1; }
-  .pick .pick-name { font-family: "Nunito", sans-serif; font-size: .64rem; font-weight: 700; color: var(--ink-soft); letter-spacing: .01em; }
+  .pick > span[aria-hidden] { font-size: 1.7rem; line-height: 1; }
+  .pick .pick-name { font-family: "Nunito", sans-serif; font-size: .72rem; font-weight: 700; color: var(--ink-soft); letter-spacing: .01em; }
   .pick:hover { transform: translateY(-1px); border-color: rgba(74,163,190,.4); }
   .pick.active { border-color: var(--water-deep); background: rgba(111,192,216,.15); }
   .pick.active .pick-name { color: var(--water-deep); }
@@ -327,6 +327,12 @@
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
   /* ---- narrow screens: keep four per row, just smaller ---- */
+  @media (max-width: 480px) {
+    .picker { gap: 7px; }
+    .pick { flex: 1 1 0; min-width: 0; padding: 9px 4px; }
+    .pick > span[aria-hidden] { font-size: 1.5rem; }
+    .pick .pick-name { font-size: .62rem; }
+  }
   @media (max-width: 420px) {
     .card { padding: 24px 16px 26px; }
     .glasses { padding: 0 6px; }
@@ -350,7 +356,7 @@
       padding: 44px 48px;
     }
     .masthead   { grid-area: masthead; margin: 0; }
-    .info-unit  { grid-area: info; margin-top: 22px; }
+    .info-unit  { grid-area: info; margin-top: 22px; align-self: stretch; display: flex; flex-direction: column; }
     .plant-unit { grid-area: plant; margin: 0; align-self: center; }
 
     .datebar { justify-content: flex-start; }
@@ -361,7 +367,7 @@
     .minor button { flex: 0 1 148px; }
     .picker { justify-content: flex-start; }
     .picker-label { text-align: left; }
-    .footnote { margin-top: 24px; max-width: 34ch; }
+    .footnote { margin-top: auto; padding-top: 22px; max-width: 34ch; }
     .stage { max-width: 340px; margin-top: 4px; }
   }
 
