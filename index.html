@@ -1025,7 +1025,8 @@
     // the stream falls, then the plant drinks and grows
     var streamTimer = setTimeout(function () { makeStream(sc, pourX, r.width); }, DUR * 0.5);
     var landTimer = setTimeout(function () {
-      waterPlant(); sparklePlant(); renderPlant(); renderReadout();
+      waterPlant(); renderPlant(); renderReadout();
+      if (count() >= GOAL) sparklePlant();   // sparkle only on the finishing 8th glass
     }, DUR * 0.66);
 
     function cleanup() {
