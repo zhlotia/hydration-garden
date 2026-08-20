@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sip &amp; Sprout — a hydration garden</title>
+<meta name="description" content="Grow a sunflower by drinking 8 glasses of water a day. Every sip helps it bloom." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:ital,wght@0,400;0,600;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --sky:      #E2ECF1;  /* soft dusty-sky paper */
+    --sky-deep: #CFDEE7;
+    --ink:      #35433C;  /* pine ink for text     */
+    --ink-soft: #6A7A72;
+    --leaf:     #6FA35C;  /* stem + leaves         */
+    --leaf-deep:#4C7A45;
+    --sun:      #F4C244;  /* sunflower petals      */
+    --sun-deep: #E3A129;
+    --seed:     #7A4E33;  /* flower centre + soil  */
+    --seed-deep:#5E3A25;
+    --water:    #6FC0D8;  /* the water itself      */
+    --water-deep:#4AA3BE;
+    --pot:      #D98E68;  /* terracotta pot        */
+    --pot-deep: #C0724E;
+    --card:     #F3F7F5;
+
+    --plant-scale: 0;
+    --leaf1: 0; --leaf2: 0; --leaf3: 0;
+    --bud: 0; --bloom: 0;
+
+    --shadow: 0 18px 40px -20px rgba(53,67,60,.45);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(120% 90% at 50% 0%, #EDF3F5 0%, var(--sky) 55%, var(--sky-deep) 100%);
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 18px 40px;
+    /* faint paper grain */
+    background-attachment: fixed;
+  }
+
+  .grain {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    opacity: .5; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  .card {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 440px;
+    background: var(--card);
+    border-radius: 28px;
+    padding: 30px 30px 34px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(53,67,60,.06);
+    text-align: center;
+  }
+
+  /* ---- masthead ---- */
+  .eyebrow {
+    font-family: "Shantell Sans", cursive;
+    font-weight: 500; font-style: italic;
+    color: var(--water-deep);
+    letter-spacing: .04em;
+    font-size: .96rem;
+  }
+  h1 {
+    font-family: "Shantell Sans", cursive;
+    font-weight: 700;
+    font-size: clamp(2rem, 8vw, 2.6rem);
+    line-height: 1.02;
+    margin: 2px 0 0;
+    color: var(--ink);
+  }
+  h1 .amp { color: var(--sun-deep); }
+  .datebar {
+    margin-top: 8px;
+    font-size: .82rem; font-weight: 700;
+    color: var(--ink-soft);
+    letter-spacing: .12em; text-transform: uppercase;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .datebar::before, .datebar::after {
+    content: ""; height: 1px; width: 30px;
+    background: currentColor; opacity: .35;
+  }
+
+  /* ---- the plant stage ---- */
+  .stage {
+    margin: 6px auto 4px;
+    width: 100%; max-width: 300px;
+  }
+  .stage svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+  #plant { transform-box: fill-box; transform-origin: 150px 250px; }
+  #plant > * { transition: transform .9s cubic-bezier(.22,1,.36,1), opacity .7s ease; }
+
+  #stemGroup { transform: scale(var(--plant-scale)); transform-origin: 150px 250px; transition: transform .95s cubic-bezier(.22,1,.36,1); }
+
+  .leaf { transform-box: fill-box; transition: transform .8s cubic-bezier(.34,1.56,.64,1), opacity .6s ease; }
+  #leaf-l1, #leaf-r1 { opacity: var(--leaf1); }
+  #leaf-l1 { transform-origin: right center;  transform: scale(var(--leaf1)); }
+  #leaf-r1 { transform-origin: left center;   transform: scale(var(--leaf1)); }
+  #leaf-l2, #leaf-r2 { opacity: var(--leaf2); }
+  #leaf-l2 { transform-origin: right center;  transform: scale(var(--leaf2)); }
+  #leaf-r2 { transform-origin: left center;   transform: scale(var(--leaf2)); }
+  #leaf-l3, #leaf-r3 { opacity: var(--leaf3); }
+  #leaf-l3 { transform-origin: right center;  transform: scale(var(--leaf3)); }
+  #leaf-r3 { transform-origin: left center;   transform: scale(var(--leaf3)); }
+
+  #bud   { transform-box: fill-box; transform-origin: center bottom; opacity: var(--bud);  transform: scale(var(--bud)); transition: transform .7s cubic-bezier(.34,1.56,.64,1), opacity .5s ease; }
+  #flower{ transform-box: fill-box; transform-origin: center center; opacity: var(--bloom); transform: scale(var(--bloom)); transition: transform .9s cubic-bezier(.34,1.56,.64,1), opacity .6s ease; }
+
+  #flowerHead { transform-box: fill-box; transform-origin: 150px 96px; }
+  .bloom-8 #flowerHead { animation: sway 5.5s ease-in-out infinite; }
+  @keyframes sway {
+    0%,100% { transform: rotate(-2.2deg); }
+    50%     { transform: rotate(2.2deg); }
+  }
+
+  /* ---- progress: the eight drops ---- */
+  .count {
+    font-family: "Shantell Sans", cursive;
+    font-weight: 700; font-size: 1.15rem;
+    color: var(--ink); margin-top: 2px;
+  }
+  .count b { color: var(--water-deep); font-size: 1.35rem; }
+
+  .drops {
+    display: flex; justify-content: center; gap: 7px;
+    margin: 12px 0 4px; flex-wrap: wrap;
+  }
+  .drop { width: 22px; height: 28px; position: relative; }
+  .drop svg { width: 100%; height: 100%; display: block; }
+  .drop .fill { transition: transform .5s cubic-bezier(.22,1,.36,1); transform: translateY(28px); }
+  .drop.on .fill { transform: translateY(0); }
+
+  /* ---- encouragement ---- */
+  .note {
+    min-height: 2.6em;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Shantell Sans", cursive;
+    font-style: italic; font-weight: 500;
+    color: var(--ink-soft);
+    font-size: 1.02rem; line-height: 1.35;
+    margin: 10px 6px 18px;
+  }
+  .note.cheer { color: var(--leaf-deep); font-style: normal; font-weight: 600; }
+
+  /* ---- controls ---- */
+  .sip {
+    width: 100%; border: none; cursor: pointer;
+    font-family: "Nunito", sans-serif; font-weight: 800;
+    font-size: 1.12rem; color: #fff;
+    padding: 16px 18px; border-radius: 16px;
+    background: linear-gradient(180deg, var(--water) 0%, var(--water-deep) 100%);
+    box-shadow: 0 10px 20px -8px var(--water-deep), inset 0 1px 0 rgba(255,255,255,.4);
+    transition: transform .12s ease, box-shadow .2s ease, opacity .3s ease, filter .3s ease;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .sip:hover  { transform: translateY(-2px); box-shadow: 0 14px 24px -8px var(--water-deep), inset 0 1px 0 rgba(255,255,255,.4); }
+  .sip:active { transform: translateY(1px) scale(.99); }
+  .sip:disabled {
+    cursor: default;
+    background: linear-gradient(180deg, var(--leaf) 0%, var(--leaf-deep) 100%);
+    box-shadow: 0 10px 20px -10px var(--leaf-deep);
+  }
+
+  .minor {
+    display: flex; gap: 10px; justify-content: center; margin-top: 12px;
+  }
+  .minor button {
+    flex: 1; cursor: pointer; border: 1.5px solid rgba(53,67,60,.16);
+    background: transparent; color: var(--ink-soft);
+    font-family: "Nunito", sans-serif; font-weight: 700; font-size: .92rem;
+    padding: 10px 12px; border-radius: 12px;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .minor button:hover:not(:disabled) { background: rgba(53,67,60,.06); color: var(--ink); border-color: rgba(53,67,60,.28); }
+  .minor button:disabled { opacity: .4; cursor: default; }
+
+  .footnote {
+    margin-top: 20px; font-size: .78rem; color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .footnote .pill { color: var(--water-deep); font-weight: 700; }
+
+  :focus-visible { outline: 3px solid var(--water-deep); outline-offset: 3px; border-radius: 6px; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: .001ms !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="card">
+    <p class="eyebrow">your hydration garden</p>
+    <h1>Sip <span class="amp">&amp;</span> Sprout</h1>
+    <div class="datebar"><span id="today">Today</span></div>
+
+    <div class="stage">
+      <svg id="scene" viewBox="0 0 300 360" role="img" aria-labelledby="sceneTitle">
+        <title id="sceneTitle">A sunflower growing in a pot as you drink water</title>
+
+        <!-- soft ground shadow -->
+        <ellipse cx="150" cy="336" rx="92" ry="12" fill="#000" opacity="0.06"/>
+
+        <!-- the growing plant (behind the pot rim) -->
+        <g id="stemGroup">
+          <g id="plant">
+            <!-- stem -->
+            <path id="stem" d="M150 250 C 146 210 154 176 150 150 C 147 128 151 112 150 96"
+                  fill="none" stroke="var(--leaf-deep)" stroke-width="9"
+                  stroke-linecap="round"/>
+            <path d="M150 250 C 146 210 154 176 150 150 C 147 128 151 112 150 96"
+                  fill="none" stroke="var(--leaf)" stroke-width="5.5" stroke-linecap="round"/>
+
+            <!-- leaves: pair 1 (low) -->
+            <g class="leaf" id="leaf-l1">
+              <path d="M150 214 C 120 208 100 214 92 230 C 112 236 138 230 150 214 Z"
+                    fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M150 214 C 128 216 110 222 96 228" fill="none" stroke="var(--leaf-deep)" stroke-width="1.6" opacity=".7"/>
+            </g>
+            <g class="leaf" id="leaf-r1">
+              <path d="M150 214 C 180 208 200 214 208 230 C 188 236 162 230 150 214 Z"
+                    fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M150 214 C 172 216 190 222 204 228" fill="none" stroke="var(--leaf-deep)" stroke-width="1.6" opacity=".7"/>
+            </g>
+
+            <!-- leaves: pair 2 (mid) -->
+            <g class="leaf" id="leaf-l2">
+              <path d="M150 182 C 122 174 102 178 93 193 C 114 201 139 196 150 182 Z"
+                    fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M150 182 C 129 184 111 189 97 194" fill="none" stroke="var(--leaf-deep)" stroke-width="1.6" opacity=".7"/>
+            </g>
+            <g class="leaf" id="leaf-r2">
+              <path d="M150 182 C 178 174 198 178 207 193 C 186 201 161 196 150 182 Z"
+                    fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M150 182 C 171 184 189 189 203 194" fill="none" stroke="var(--leaf-deep)" stroke-width="1.6" opacity=".7"/>
+            </g>
+
+            <!-- leaves: pair 3 (high) -->
+            <g class="leaf" id="leaf-l3">
+              <path d="M150 152 C 126 146 109 150 101 163 C 120 170 141 165 150 152 Z"
+                    fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="2.4" stroke-linejoin="round"/>
+            </g>
+            <g class="leaf" id="leaf-r3">
+              <path d="M150 152 C 174 146 191 150 199 163 C 180 170 159 165 150 152 Z"
+                    fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="2.4" stroke-linejoin="round"/>
+            </g>
+
+            <!-- green bud (mid-late stages) -->
+            <g id="bud">
+              <path d="M150 96 C 134 96 126 108 128 122 C 134 132 166 132 172 122 C 174 108 166 96 150 96 Z"
+                    fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M150 100 L150 126 M140 104 L150 122 M160 104 L150 122" stroke="var(--leaf-deep)" stroke-width="1.6" opacity=".6" fill="none"/>
+            </g>
+
+            <!-- open flower -->
+            <g id="flower">
+              <g id="flowerHead">
+                <g id="petals"><!-- petals injected by JS --></g>
+                <circle cx="150" cy="96" r="27" fill="var(--seed)" stroke="var(--seed-deep)" stroke-width="3"/>
+                <circle cx="150" cy="96" r="27" fill="none" stroke="var(--seed-deep)" stroke-width="1" opacity=".5"/>
+                <!-- seed speckle -->
+                <g fill="var(--seed-deep)" opacity=".55">
+                  <circle cx="150" cy="96" r="2"/>
+                  <circle cx="140" cy="90" r="2"/><circle cx="160" cy="90" r="2"/>
+                  <circle cx="142" cy="104" r="2"/><circle cx="158" cy="104" r="2"/>
+                  <circle cx="150" cy="84" r="2"/><circle cx="150" cy="108" r="2"/>
+                  <circle cx="132" cy="98" r="2"/><circle cx="168" cy="98" r="2"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- the pot (in front of the stem base) -->
+        <g id="pot">
+          <!-- soil -->
+          <ellipse cx="150" cy="252" rx="66" ry="13" fill="var(--seed)"/>
+          <ellipse cx="150" cy="250" rx="66" ry="13" fill="var(--seed-deep)"/>
+          <!-- pot body -->
+          <path d="M92 258 L208 258 L196 330 Q150 342 104 330 Z"
+                fill="var(--pot)" stroke="var(--pot-deep)" stroke-width="3" stroke-linejoin="round"/>
+          <!-- pot rim -->
+          <path d="M84 250 L216 250 L208 268 Q150 280 92 268 Z"
+                fill="var(--pot)" stroke="var(--pot-deep)" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M84 250 L216 250" stroke="#fff" stroke-width="2" opacity=".35"/>
+        </g>
+      </svg>
+    </div>
+
+    <p class="count">Glass <b id="n">0</b> of 8</p>
+
+    <div class="drops" id="drops" aria-hidden="true"></div>
+
+    <p class="note" id="note" aria-live="polite">Fresh start. Give your sprout its first sip. 🌱</p>
+
+    <button class="sip" id="sip">
+      <span id="sipLabel">Drank a glass</span>
+    </button>
+
+    <div class="minor">
+      <button id="undo" disabled>Undo</button>
+      <button id="reset" disabled>Start over</button>
+    </div>
+
+    <p class="footnote">
+      Aim for <span class="pill">8 glasses</span> a day. Your plant resets each morning.<br/>
+      Everything stays on your device — <span class="pill">nothing is tracked or saved online</span>.
+    </p>
+
+    <p class="sr-only" id="live" aria-live="polite"></p>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+  var GOAL = 8;
+  var KEY = "sip-and-sprout";
+
+  var els = {
+    scene: document.getElementById("scene"),
+    n: document.getElementById("n"),
+    note: document.getElementById("note"),
+    drops: document.getElementById("drops"),
+    sip: document.getElementById("sip"),
+    sipLabel: document.getElementById("sipLabel"),
+    undo: document.getElementById("undo"),
+    reset: document.getElementById("reset"),
+    today: document.getElementById("today"),
+    live: document.getElementById("live"),
+    petals: document.getElementById("petals")
+  };
+
+  var NOTES = [
+    "Fresh start. Give your sprout its first sip. 🌱",
+    "It's waking up. One down!",
+    "Little leaves, little wins.",
+    "Growing steady — nice pace.",
+    "Halfway there. You're doing great.",
+    "A bud is forming. Keep sipping.",
+    "So close — almost in bloom!",
+    "One more glass to full bloom.",
+    "Fully bloomed. You stayed hydrated today! 🌻"
+  ];
+
+  // smooth overall growth per glass (0..8)
+  var SCALE = [0, 0.30, 0.44, 0.56, 0.67, 0.77, 0.86, 0.94, 1];
+
+  // ---- build the eight water drops ----
+  var DROP_SVG =
+    '<svg viewBox="0 0 22 28" aria-hidden="true">' +
+      '<defs><clipPath id="dc"><path d="M11 1 C 11 1 20 12 20 19 A 9 9 0 1 1 2 19 C 2 12 11 1 11 1 Z"/></clipPath></defs>' +
+      '<path d="M11 1 C 11 1 20 12 20 19 A 9 9 0 1 1 2 19 C 2 12 11 1 11 1 Z" fill="none" stroke="var(--water-deep)" stroke-width="1.6" opacity="0.55"/>' +
+      '<g clip-path="url(#dc)"><rect class="fill" x="0" y="0" width="22" height="28" fill="var(--water)"/></g>' +
+    '</svg>';
+  var dropEls = [];
+  for (var i = 0; i < GOAL; i++) {
+    var d = document.createElement("span");
+    d.className = "drop";
+    d.innerHTML = DROP_SVG;
+    // give each clipPath a unique id so multiple drops don't collide
+    d.querySelector("clipPath").id = "dc" + i;
+    d.querySelector("[clip-path]").setAttribute("clip-path", "url(#dc" + i + ")");
+    els.drops.appendChild(d);
+    dropEls.push(d);
+  }
+
+  // ---- build sunflower petals ----
+  (function makePetals() {
+    var cx = 150, cy = 96, count = 14, inner = 26, outer = 50;
+    var ns = "http://www.w3.org/2000/svg";
+    for (var k = 0; k < count; k++) {
+      var a = (k / count) * Math.PI * 2;
+      var tipX = cx + Math.cos(a) * outer;
+      var tipY = cy + Math.sin(a) * outer;
+      var bx = cx + Math.cos(a) * inner;
+      var by = cy + Math.sin(a) * inner;
+      var perp = a + Math.PI / 2;
+      var w = 7;
+      var p1x = bx + Math.cos(perp) * w, p1y = by + Math.sin(perp) * w;
+      var p2x = bx - Math.cos(perp) * w, p2y = by - Math.sin(perp) * w;
+      var c1x = p1x + Math.cos(a) * 14, c1y = p1y + Math.sin(a) * 14;
+      var c2x = p2x + Math.cos(a) * 14, c2y = p2y + Math.sin(a) * 14;
+      var path = document.createElementNS(ns, "path");
+      path.setAttribute("d",
+        "M" + p1x.toFixed(1) + " " + p1y.toFixed(1) +
+        " Q" + c1x.toFixed(1) + " " + c1y.toFixed(1) + " " + tipX.toFixed(1) + " " + tipY.toFixed(1) +
+        " Q" + c2x.toFixed(1) + " " + c2y.toFixed(1) + " " + p2x.toFixed(1) + " " + p2y.toFixed(1) + " Z");
+      path.setAttribute("fill", k % 2 ? "var(--sun)" : "var(--sun-deep)");
+      path.setAttribute("stroke", "var(--sun-deep)");
+      path.setAttribute("stroke-width", "1.6");
+      path.setAttribute("stroke-linejoin", "round");
+      els.petals.appendChild(path);
+    }
+  })();
+
+  // ---- state ----
+  var glasses = 0;
+
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  }
+  function prettyDate() {
+    return new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+  }
+
+  function load() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (raw && raw.date === todayKey() && typeof raw.glasses === "number") {
+        glasses = Math.max(0, Math.min(GOAL, raw.glasses));
+      }
+    } catch (e) { /* ignore, start fresh */ }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ date: todayKey(), glasses: glasses })); }
+    catch (e) { /* storage may be blocked; app still works this session */ }
+  }
+
+  function setVar(name, val) { els.scene.style.setProperty(name, val); }
+
+  function render(animateLast) {
+    // plant growth
+    setVar("--plant-scale", SCALE[glasses]);
+    setVar("--leaf1", glasses >= 2 ? 1 : 0);
+    setVar("--leaf2", glasses >= 4 ? 1 : 0);
+    setVar("--leaf3", glasses >= 6 ? 1 : 0);
+    setVar("--bud",   (glasses >= 5 && glasses <= 6) ? 1 : 0);
+    setVar("--bloom", glasses >= 7 ? 1 : 0);
+    els.scene.classList.toggle("bloom-8", glasses >= GOAL);
+
+    // drops
+    for (var i = 0; i < GOAL; i++) dropEls[i].classList.toggle("on", i < glasses);
+
+    // counter + note
+    els.n.textContent = glasses;
+    var done = glasses >= GOAL;
+    els.note.textContent = NOTES[glasses];
+    els.note.classList.toggle("cheer", done);
+
+    // controls
+    els.sipLabel.textContent = done ? "All done for today ✓" : "Drank a glass";
+    els.sip.disabled = done;
+    els.undo.disabled = glasses === 0;
+    els.reset.disabled = glasses === 0;
+
+    els.live.textContent = done
+      ? "Fully grown — 8 of 8 glasses. Nicely done."
+      : glasses + " of 8 glasses.";
+  }
+
+  els.sip.addEventListener("click", function () {
+    if (glasses >= GOAL) return;
+    glasses++;
+    save();
+    render(true);
+  });
+  els.undo.addEventListener("click", function () {
+    if (glasses === 0) return;
+    glasses--;
+    save();
+    render(false);
+  });
+  els.reset.addEventListener("click", function () {
+    glasses = 0;
+    save();
+    render(false);
+  });
+
+  els.today.textContent = prettyDate();
+  load();
+  // let the first paint settle, then grow into place
+  render(false);
+})();
+</script>
+</body>
+</html>
