@@ -212,6 +212,10 @@
     70%      { opacity: .4; }
   }
 
+  /* the sunflower blinks now and then */
+  .eyes { transform-box: fill-box; transform-origin: center; animation: blink 6s ease-in-out infinite; }
+  @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(.12); } }
+
   #flowerHead { transform-box: fill-box; transform-origin: 150px 96px; }
   .bloom-8 #flowerHead { animation: sway 5.5s ease-in-out infinite; }
   @keyframes sway { 0%,100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
@@ -342,13 +346,22 @@
                 <g id="sun" transform="translate(96,110)">
                   <circle r="34" fill="#FDE7A6" opacity="0.5" filter="url(#softBlur)"/>
                   <circle r="19" fill="#FEF3C6"/>
+                  <!-- cheerful kawaii face -->
+                  <ellipse cx="-10.5" cy="3" rx="3.2" ry="2.1" fill="#F6A96A" opacity=".55"/>
+                  <ellipse cx="10.5" cy="3" rx="3.2" ry="2.1" fill="#F6A96A" opacity=".55"/>
+                  <circle cx="-6" cy="-2" r="2.3" fill="#C98A3A"/>
+                  <circle cx="6" cy="-2" r="2.3" fill="#C98A3A"/>
+                  <path d="M-5 4 Q0 8.5 5 4" fill="none" stroke="#C98A3A" stroke-width="2" stroke-linecap="round"/>
                 </g>
                 <g id="moon" transform="translate(96,110)" opacity="0">
                   <circle r="26" fill="#DCE6FF" opacity="0.35" filter="url(#softBlur)"/>
                   <circle r="15" fill="#EEF1E4"/>
-                  <circle cx="-5" cy="-4" r="3" fill="#D6DCCB" opacity="0.7"/>
-                  <circle cx="4" cy="4" r="2.2" fill="#D6DCCB" opacity="0.6"/>
-                  <circle cx="6" cy="-6" r="1.6" fill="#D6DCCB" opacity="0.5"/>
+                  <!-- sleepy kawaii face -->
+                  <ellipse cx="-8" cy="3" rx="2.7" ry="1.7" fill="#D8A8B4" opacity=".5"/>
+                  <ellipse cx="8" cy="3" rx="2.7" ry="1.7" fill="#D8A8B4" opacity=".5"/>
+                  <path d="M-8 -1 Q-5 -4.5 -2 -1" fill="none" stroke="#9AA0B2" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M2 -1 Q5 -4.5 8 -1" fill="none" stroke="#9AA0B2" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M-3 4 Q0 6.5 3 4" fill="none" stroke="#9AA0B2" stroke-width="1.5" stroke-linecap="round"/>
                 </g>
                 <!-- clouds, fading out at night -->
                 <g id="clouds">
@@ -425,13 +438,20 @@
                     <g id="petals"></g>
                     <circle cx="150" cy="96" r="27" fill="var(--seed)" stroke="var(--seed-deep)" stroke-width="3"/>
                     <circle cx="150" cy="96" r="27" fill="none" stroke="var(--seed-deep)" stroke-width="1" opacity=".5"/>
-                    <g fill="var(--seed-deep)" opacity=".55">
-                      <circle cx="150" cy="96" r="2"/>
-                      <circle cx="140" cy="90" r="2"/><circle cx="160" cy="90" r="2"/>
-                      <circle cx="142" cy="104" r="2"/><circle cx="158" cy="104" r="2"/>
-                      <circle cx="150" cy="84" r="2"/><circle cx="150" cy="108" r="2"/>
-                      <circle cx="132" cy="98" r="2"/><circle cx="168" cy="98" r="2"/>
+                    <!-- a few seeds up top for texture -->
+                    <g fill="var(--seed-deep)" opacity=".45">
+                      <circle cx="140" cy="82" r="1.6"/><circle cx="150" cy="79" r="1.6"/><circle cx="160" cy="82" r="1.6"/>
                     </g>
+                    <!-- kawaii face -->
+                    <ellipse cx="132" cy="99" rx="4.2" ry="2.7" fill="#F49CA6" opacity=".6"/>
+                    <ellipse cx="168" cy="99" rx="4.2" ry="2.7" fill="#F49CA6" opacity=".6"/>
+                    <g class="eyes">
+                      <ellipse cx="141" cy="93" rx="2.7" ry="3.7" fill="#3A2415"/>
+                      <ellipse cx="159" cy="93" rx="2.7" ry="3.7" fill="#3A2415"/>
+                      <circle cx="142.2" cy="91.3" r="0.95" fill="#fff" opacity=".9"/>
+                      <circle cx="160.2" cy="91.3" r="0.95" fill="#fff" opacity=".9"/>
+                    </g>
+                    <path d="M143 101 Q150 107.5 157 101" fill="none" stroke="#3A2415" stroke-width="2.2" stroke-linecap="round"/>
                   </g>
                 </g>
               </g>
