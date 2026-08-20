@@ -97,11 +97,12 @@
     margin-bottom: 12px; min-height: 1.3em;
   }
 
-  /* the rack: a row of glasses resting on a wooden board */
+  /* two shelves stacked, four glasses each */
+  .shelf-stack { display: flex; flex-direction: column; gap: 14px; }
   .shelf-rack { position: relative; padding: 0 2px; }
   .glasses {
-    display: flex; justify-content: space-between; align-items: flex-end;
-    gap: 4px; padding: 0 8px; position: relative; z-index: 2;
+    display: flex; justify-content: space-around; align-items: flex-end;
+    gap: 4px; padding: 0 10px; position: relative; z-index: 2;
   }
   .board {
     height: 12px; margin-top: -1px; border-radius: 5px;
@@ -113,7 +114,7 @@
 
   .glass {
     border: none; background: none; padding: 3px 3px 0; cursor: pointer;
-    width: 42px; height: 55px; border-radius: 10px;
+    width: 46px; height: 60px; border-radius: 10px;
     transition: transform .15s ease, background .2s ease;
   }
   .glass svg { width: 100%; height: 100%; display: block; overflow: visible;
@@ -252,11 +253,11 @@
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-  /* ---- narrow screens: keep the single-row shelf, just smaller ---- */
+  /* ---- narrow screens: keep four per row, just smaller ---- */
   @media (max-width: 420px) {
     .card { padding: 24px 16px 26px; }
-    .glasses { gap: 2px; padding: 0 4px; }
-    .glass { width: 38px; height: 50px; }
+    .glasses { padding: 0 6px; }
+    .glass { width: 42px; height: 55px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -278,9 +279,15 @@
       <div class="shelf">
         <p class="shelf-label">Today's water</p>
         <p class="shelf-hint" id="hint">Drank a glass? Tap it to pour it in.</p>
-        <div class="shelf-rack">
-          <div class="glasses" id="glasses" role="group" aria-label="Your eight glasses of water"></div>
-          <div class="board" aria-hidden="true"></div>
+        <div class="shelf-stack" id="shelfStack" role="group" aria-label="Your eight glasses of water">
+          <div class="shelf-rack">
+            <div class="glasses" id="glassesTop"></div>
+            <div class="board" aria-hidden="true"></div>
+          </div>
+          <div class="shelf-rack">
+            <div class="glasses" id="glassesBottom"></div>
+            <div class="board" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
 
@@ -420,7 +427,9 @@
 
   var els = {
     scene: document.getElementById("scene"),
-    glasses: document.getElementById("glasses"),
+    shelfStack: document.getElementById("shelfStack"),
+    glassesTop: document.getElementById("glassesTop"),
+    glassesBottom: document.getElementById("glassesBottom"),
     n: document.getElementById("n"),
     note: document.getElementById("note"),
     hint: document.getElementById("hint"),
@@ -474,7 +483,7 @@
     b.className = "glass";
     b.dataset.i = i;
     b.innerHTML = GLASS_SVG.replace(/__CID__/g, "gc" + i);
-    els.glasses.appendChild(b);
+    (i < GOAL / 2 ? els.glassesTop : els.glassesBottom).appendChild(b);
     glassEls.push(b);
   }
 
@@ -718,7 +727,7 @@
     render();
   }
 
-  els.glasses.addEventListener("click", function (e) {
+  els.shelfStack.addEventListener("click", function (e) {
     var btn = e.target.closest(".glass");
     if (!btn) return;
     pour(parseInt(btn.dataset.i, 10));
