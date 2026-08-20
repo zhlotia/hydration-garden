@@ -85,16 +85,18 @@
     content: ""; height: 1px; width: 30px; background: currentColor; opacity: .35;
   }
 
-  /* ---- shelf sits above the plant ---- */
-  .layout { margin-top: 20px; }
+  /* ---- shelf sits above the plant (phone: one column) ---- */
+  .masthead { margin-bottom: 2px; }
+  .plant-unit { margin-top: 18px; }
+  .info-unit { margin-top: 2px; }
 
   .shelf-label {
     font-family: "Shantell Sans", cursive; font-weight: 700;
-    font-size: .96rem; color: var(--water-deep); margin-bottom: 1px;
+    font-size: .96rem; color: var(--water-deep); margin-bottom: 1px; text-align: center;
   }
   .shelf-hint {
     font-size: .76rem; color: var(--ink-soft); line-height: 1.3;
-    margin-bottom: 12px; min-height: 1.3em;
+    margin-bottom: 12px; min-height: 1.3em; text-align: center;
   }
 
   /* two shelves stacked, four glasses each */
@@ -168,8 +170,7 @@
   }
 
   /* ---- plant, below the shelf ---- */
-  .plantcol { margin-top: 2px; }
-  .stage { width: 100%; max-width: 246px; margin: 0 auto; }
+  .stage { width: 100%; max-width: 246px; margin: 6px auto 0; }
   .stage svg { width: 100%; height: auto; display: block; overflow: visible; }
 
   #stemGroup { transform: scale(var(--plant-scale)); transform-origin: 150px 250px;
@@ -297,6 +298,35 @@
     .glass { width: 42px; height: 55px; }
   }
 
+  /* ---- laptops / desktops: a calm two-column layout ---- */
+  @media (min-width: 860px) {
+    body { padding: 44px; }
+    .card {
+      max-width: 920px;
+      display: grid;
+      grid-template-columns: 0.8fr 1fr;
+      grid-template-areas:
+        "masthead plant"
+        "info     plant";
+      column-gap: 52px;
+      align-items: start;
+      text-align: left;
+      padding: 44px 48px;
+    }
+    .masthead   { grid-area: masthead; margin: 0; }
+    .info-unit  { grid-area: info; margin-top: 22px; }
+    .plant-unit { grid-area: plant; margin: 0; align-self: center; }
+
+    .datebar { justify-content: flex-start; }
+    .datebar::before { display: none; }
+    .count, .note, .footnote { text-align: left; }
+    .note   { justify-content: flex-start; }
+    .minor  { justify-content: flex-start; }
+    .minor button { flex: 0 1 148px; }
+    .footnote { margin-top: 24px; max-width: 34ch; }
+    .stage { max-width: 340px; margin-top: 4px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * { transition-duration: .001ms !important; animation: none !important; }
     .mote { opacity: .35 !important; }
@@ -307,11 +337,13 @@
   <div class="grain" aria-hidden="true"></div>
 
   <main class="card">
-    <p class="eyebrow">your hydration garden</p>
-    <h1>Sip <span class="amp">&amp;</span> Sprout</h1>
-    <div class="datebar"><span id="today">Today</span></div>
+    <div class="masthead">
+      <p class="eyebrow">your hydration garden</p>
+      <h1>Sip <span class="amp">&amp;</span> Sprout</h1>
+      <div class="datebar"><span id="today">Today</span></div>
+    </div>
 
-    <div class="layout">
+    <div class="plant-unit">
       <!-- SHELF of eight glasses, above the plant -->
       <div class="shelf">
         <p class="shelf-label">Today's water</p>
@@ -329,8 +361,7 @@
       </div>
 
       <!-- PLANT, below the shelf -->
-      <section class="plantcol">
-        <div class="stage">
+      <div class="stage">
           <svg id="scene" viewBox="0 26 300 322" role="img" aria-labelledby="sceneTitle">
             <title id="sceneTitle">A sunflower growing in a pot as you pour in glasses of water</title>
 
@@ -527,22 +558,23 @@
               <g transform="translate(170,196)"><path class="spk spk5" d="M0 -3.5 L.9 -.9 L3.5 0 L.9 .9 L0 3.5 L-.9 .9 L-3.5 0 L-.9 -.9 Z" fill="#FFFFFF"/></g>
             </g>
           </svg>
-        </div>
+      </div>
+    </div><!-- /plant-unit -->
 
-        <p class="count"><b id="n">0</b> of 8 glasses poured</p>
-        <p class="note" id="note" aria-live="polite">A thirsty little sprout. Pour in your first glass. 🌱</p>
+    <div class="info-unit">
+      <p class="count"><b id="n">0</b> of 8 glasses poured</p>
+      <p class="note" id="note" aria-live="polite">A thirsty little sprout. Pour in your first glass. 🌱</p>
 
-        <div class="minor">
-          <button id="undo" disabled>Undo</button>
-          <button id="reset" disabled>Start over</button>
-        </div>
-      </section>
+      <div class="minor">
+        <button id="undo" disabled>Undo</button>
+        <button id="reset" disabled>Start over</button>
+      </div>
+
+      <p class="footnote">
+        Aim for <span class="pill">8 glasses</span> a day. Your plant resets each morning.<br/>
+        Everything stays on your device — <span class="pill">nothing is tracked or saved online</span>.
+      </p>
     </div>
-
-    <p class="footnote">
-      Aim for <span class="pill">8 glasses</span> a day. Your plant resets each morning.<br/>
-      Everything stays on your device — <span class="pill">nothing is tracked or saved online</span>.
-    </p>
 
     <p class="sr-only" id="live" aria-live="polite"></p>
   </main>
