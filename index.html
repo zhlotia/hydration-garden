@@ -299,22 +299,37 @@
 
             <!-- soft sunbeam + drifting motes fill the space the plant grows into -->
             <defs>
-              <linearGradient id="beamGrad" gradientUnits="userSpaceOnUse" x1="150" y1="34" x2="150" y2="252">
-                <stop offset="0"    stop-color="#F7D98F" stop-opacity="0"/>
-                <stop offset="0.30" stop-color="#F7D98F" stop-opacity="0.32"/>
-                <stop offset="0.72" stop-color="#F2C563" stop-opacity="0.18"/>
+              <linearGradient id="beamGrad" gradientUnits="userSpaceOnUse" x1="150" y1="104" x2="150" y2="256">
+                <stop offset="0"    stop-color="#F7D98F" stop-opacity="0.34"/>
+                <stop offset="0.55" stop-color="#F2C563" stop-opacity="0.20"/>
                 <stop offset="1"    stop-color="#F2C563" stop-opacity="0"/>
               </linearGradient>
+              <radialGradient id="paneGrad" cx="50%" cy="40%" r="68%">
+                <stop offset="0"   stop-color="#FCF0CC"/>
+                <stop offset="0.6" stop-color="#F6E1AC"/>
+                <stop offset="1"   stop-color="#EFD08C"/>
+              </radialGradient>
               <filter id="beamBlur" x="-40%" y="-15%" width="180%" height="130%">
                 <feGaussianBlur stdDeviation="9"/>
               </filter>
             </defs>
+
+            <!-- a little sunny window the light shines through -->
+            <g id="window" aria-hidden="true">
+              <rect x="112" y="38" width="76" height="62" rx="6" fill="url(#paneGrad)"/>
+              <circle cx="150" cy="62" r="16" fill="#FDF6DC" opacity="0.8" filter="url(#beamBlur)"/>
+              <path d="M150 38 V100 M112 69 H188" stroke="#E7D2AC" stroke-width="5" stroke-linecap="round"/>
+              <rect x="112" y="38" width="76" height="62" rx="6" fill="none" stroke="#CBA878" stroke-width="6"/>
+              <rect x="112" y="38" width="76" height="62" rx="6" fill="none" stroke="#EFDDB8" stroke-width="2.4"/>
+              <rect x="103" y="99" width="94" height="8" rx="3" fill="#E7D2AC" stroke="#CBA878" stroke-width="2"/>
+            </g>
+
             <g id="ambience" aria-hidden="true">
-              <polygon points="141,34 159,34 214,250 86,250" fill="url(#beamGrad)" filter="url(#beamBlur)"/>
-              <circle class="mote m1" cx="126" cy="150" r="2.4" fill="#EFBE58"/>
-              <circle class="mote m2" cx="176" cy="108" r="1.8" fill="#F7D98F"/>
-              <circle class="mote m3" cx="150" cy="196" r="2"   fill="#EFBE58"/>
-              <circle class="mote m4" cx="162" cy="168" r="1.5" fill="#F7D98F"/>
+              <polygon points="140,104 160,104 214,254 86,254" fill="url(#beamGrad)" filter="url(#beamBlur)"/>
+              <circle class="mote m1" cx="126" cy="160" r="2.4" fill="#EFBE58"/>
+              <circle class="mote m2" cx="176" cy="134" r="1.8" fill="#F7D98F"/>
+              <circle class="mote m3" cx="150" cy="200" r="2"   fill="#EFBE58"/>
+              <circle class="mote m4" cx="164" cy="176" r="1.5" fill="#F7D98F"/>
             </g>
 
             <ellipse cx="150" cy="336" rx="92" ry="12" fill="#000" opacity="0.06"/>
@@ -647,7 +662,7 @@
     clone.style.height = r.height + "px";
     document.body.appendChild(clone);
 
-    var DUR = 1500;
+    var DUR = 1800;
     var pourX = sc.left + sc.width * 0.5 - r.width / 2;   // centred over the pot
     var pourY = sc.top + sc.height * 0.04;                // hovering up in the sunbeam
     var dx = pourX - r.left, dy = pourY - r.top;
@@ -657,9 +672,9 @@
       { offset: .12, transform: "translate(" + (dx * 0.42) + "px," + (dy - 42) + "px) rotate(-13deg) scale(.88,1.16)", easing: "cubic-bezier(.3,0,.4,1)" },
       { offset: .30, transform: "translate(" + dx + "px," + dy + "px) rotate(7deg) scale(1.1,.9)",   easing: "cubic-bezier(.34,1.56,.64,1)" },
       { offset: .40, transform: "translate(" + dx + "px," + dy + "px) rotate(-3deg) scale(1,1)",     easing: "ease-in" },
-      { offset: .55, transform: "translate(" + dx + "px," + dy + "px) rotate(118deg) scale(1,1)",    easing: "ease-out" },
-      { offset: .74, transform: "translate(" + dx + "px," + dy + "px) rotate(118deg) scale(1,1)",    easing: "ease-in-out" },
-      { offset: .84, transform: "translate(" + dx + "px," + dy + "px) rotate(0deg) scale(1.06,.94)", easing: "cubic-bezier(.3,0,.3,1)" },
+      { offset: .53, transform: "translate(" + dx + "px," + dy + "px) rotate(118deg) scale(1,1)",    easing: "ease-out" },
+      { offset: .80, transform: "translate(" + dx + "px," + dy + "px) rotate(118deg) scale(1,1)",    easing: "ease-in-out" },
+      { offset: .88, transform: "translate(" + dx + "px," + dy + "px) rotate(0deg) scale(1.06,.94)", easing: "cubic-bezier(.3,0,.3,1)" },
       { offset: .92, transform: "translate(" + (dx * 0.5) + "px," + (dy - 26) + "px) rotate(-7deg) scale(.93,1.09)", easing: "cubic-bezier(.3,0,.3,1)" },
       { offset: 1,   transform: "translate(0px,0px) rotate(0deg) scale(1,1)" }
     ], { duration: DUR, fill: "forwards" });
@@ -669,8 +684,8 @@
     for (var k = 0; k < waters.length; k++) {
       waters[k].animate([
         { transform: "scaleY(1)" },
-        { offset: .50, transform: "scaleY(1)" },
-        { offset: .72, transform: "scaleY(0)" },
+        { offset: .53, transform: "scaleY(1)" },
+        { offset: .80, transform: "scaleY(0)" },
         { offset: 1,   transform: "scaleY(0)" }
       ], { duration: DUR, fill: "forwards", easing: "ease-in" });
     }
@@ -703,9 +718,9 @@
     document.body.appendChild(s);
     var a = s.animate([
       { transform: "scaleY(0)", opacity: .95 },
-      { offset: .5, transform: "scaleY(1)", opacity: .95 },
+      { offset: .4, transform: "scaleY(1)", opacity: .95 },
       { offset: 1,  transform: "scaleY(1)", opacity: 0 }
-    ], { duration: 540, easing: "ease-in", fill: "forwards" });
+    ], { duration: 720, easing: "ease-in", fill: "forwards" });
     a.finished.then(function () { s.remove(); }).catch(function () { s.remove(); });
   }
 
