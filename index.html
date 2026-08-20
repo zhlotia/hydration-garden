@@ -170,6 +170,18 @@
     transform: scale(var(--bud)); transition: transform .7s cubic-bezier(.34,1.56,.64,1), opacity .5s ease; }
   #flower { transform-box: fill-box; transform-origin: center center; opacity: var(--bloom);
     transform: scale(var(--bloom)); transition: transform .9s cubic-bezier(.34,1.56,.64,1), opacity .6s ease; }
+  /* drifting sunbeam motes */
+  .mote { transform-box: fill-box; opacity: 0; animation: mote 7s ease-in-out infinite; }
+  .m2 { animation-delay: 1.8s; }
+  .m3 { animation-delay: 3.4s; }
+  .m4 { animation-delay: 5s; }
+  @keyframes mote {
+    0%, 100% { opacity: 0; transform: translateY(8px); }
+    35%      { opacity: .55; }
+    55%      { transform: translateY(-10px); }
+    70%      { opacity: .4; }
+  }
+
   #flowerHead { transform-box: fill-box; transform-origin: 150px 96px; }
   .bloom-8 #flowerHead { animation: sway 5.5s ease-in-out infinite; }
   @keyframes sway { 0%,100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
@@ -229,6 +241,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     * { transition-duration: .001ms !important; animation: none !important; }
+    .mote { opacity: .35 !important; }
   }
 </style>
 </head>
@@ -256,6 +269,26 @@
         <div class="stage">
           <svg id="scene" viewBox="0 26 300 322" role="img" aria-labelledby="sceneTitle">
             <title id="sceneTitle">A sunflower growing in a pot as you pour in glasses of water</title>
+
+            <!-- soft sunbeam + drifting motes fill the space the plant grows into -->
+            <defs>
+              <linearGradient id="beamGrad" gradientUnits="userSpaceOnUse" x1="150" y1="34" x2="150" y2="252">
+                <stop offset="0"    stop-color="#F7D98F" stop-opacity="0"/>
+                <stop offset="0.30" stop-color="#F7D98F" stop-opacity="0.32"/>
+                <stop offset="0.72" stop-color="#F2C563" stop-opacity="0.18"/>
+                <stop offset="1"    stop-color="#F2C563" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="beamBlur" x="-40%" y="-15%" width="180%" height="130%">
+                <feGaussianBlur stdDeviation="9"/>
+              </filter>
+            </defs>
+            <g id="ambience" aria-hidden="true">
+              <polygon points="141,34 159,34 214,250 86,250" fill="url(#beamGrad)" filter="url(#beamBlur)"/>
+              <circle class="mote m1" cx="126" cy="150" r="2.4" fill="#EFBE58"/>
+              <circle class="mote m2" cx="176" cy="108" r="1.8" fill="#F7D98F"/>
+              <circle class="mote m3" cx="150" cy="196" r="2"   fill="#EFBE58"/>
+              <circle class="mote m4" cx="162" cy="168" r="1.5" fill="#F7D98F"/>
+            </g>
 
             <ellipse cx="150" cy="336" rx="92" ry="12" fill="#000" opacity="0.06"/>
 
